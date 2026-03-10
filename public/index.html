@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD de Usuarios y Proyectos</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>CRUD de Usuarios y Proyectos</h1>
+
+      <section class="card">
+        <h2 id="form-title">Agregar usuario</h2>
+        <form id="user-form">
+          <div class="grid">
+            <label>
+              Nombre
+              <input type="text" id="name" placeholder="Nombre completo" required />
+            </label>
+            <label>
+              Correo
+              <input type="email" id="email" placeholder="usuario@banorte.com" required />
+            </label>
+            <label>
+              Rol
+              <select id="role" required></select>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" id="save-btn">Guardar</button>
+            <button type="button" id="cancel-btn" class="secondary" hidden>
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Lista de usuarios</h2>
+        <p id="user-status" class="status"></p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Permisos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="project-form-title">Agregar proyecto</h2>
+        <form id="project-form">
+          <div class="grid">
+            <label>
+              Título
+              <input type="text" id="project-title" placeholder="Título del proyecto" required />
+            </label>
+            <label>
+              Descripción corta
+              <input type="text" id="project-description" placeholder="Descripción breve" />
+            </label>
+            <label>
+              Usuario dueño
+              <select id="project-user" required></select>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" id="project-save-btn">Guardar</button>
+            <button type="button" id="project-cancel-btn" class="secondary" hidden>
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Lista de proyectos</h2>
+        <p id="project-status" class="status"></p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>Dueño</th>
+                <th>Creado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="projects-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
